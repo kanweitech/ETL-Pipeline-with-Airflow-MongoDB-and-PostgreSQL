@@ -90,6 +90,17 @@ services:
       retries: 5
     restart: always
 
+  flask_api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile  # <-- Flask's Dockerfile inside /api
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./api:/app
+    working_dir: /app
+    command: python app.py
+
   redis:
     image: redis:latest
     expose:
